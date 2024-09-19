@@ -25,7 +25,7 @@ sequenceDiagram
 
     API-->>IPN_Endpoint: Send IPN (Success/Failure)
     IPN_Endpoint-->>API: IPN Acknowledgment
-
+```
 
 ## Step 1: Authentication
 
