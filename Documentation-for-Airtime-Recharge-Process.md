@@ -25,3 +25,65 @@ sequenceDiagram
 
     API-->>IPN_Endpoint: Send IPN (Success/Failure)
     IPN_Endpoint-->>API: IPN Acknowledgment
+
+
+## Step 1: Authentication
+
+The developer first authenticates using the `/auth/login` endpoint. A successful login returns an access token, which is then used for subsequent API requests.
+
+### cURL Request
+
+```bash
+curl -X 'POST' \
+  'http://localhost:8080/api/auth/login' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "username": "string",
+  "password": "string"
+}'
+```
+### Response
+```json
+{
+  "code": 0,
+  "message": "string",
+  "accessToken": "string",
+  "expiresIn": 0,
+  "refreshExpiresIn": 0,
+  "refreshToken": "string",
+  "tokenType": "string",
+  "notBeforePolicy": 0,
+  "sessionState": "string",
+  "scope": "string"
+}
+```
+The developer will use the accessToken received in the response to authenticate future requests.
+
+## Step 2: Airtime Recharge Request
+After successful authentication, the developer sends an airtime recharge request to the /airtime/recharge endpoint, passing the required parameters such as the telco, externalTransactionId, senderMSIDN, and airtime to recharge.
+
+```bash 
+curl -X 'POST' \
+  'http://localhost:8080/api/airtime/recharge' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "telco": "SAFARICOM",
+  "externalTransactionId": "string",
+  "senderMSIDN": "string",
+  "amount": "string"
+}
+```
+
+### Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "transactionId": "string",
+  "externalTransactionId": "string"
+}
+
+```
